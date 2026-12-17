@@ -1,7 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c35"><meta name="description" content="BCS-focused newspaper article finder"><title>BCS News Finder</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<header><div><b>BCS NEWS FINDER</b><small>Relevant news. Less scrolling. Better preparation.</small></div><button id="refresh">↻ Refresh</button></header>
-<main><section class="intro"><p class="eyebrow">YOUR DAILY READING DESK</p><h1>Find the news that matters for BCS.</h1><p>Automatically collect recent articles and organise them by exam-relevant subjects.</p><div class="tools"><input id="search" placeholder="Search headlines or keywords…"><select id="language"><option value="all">All languages</option><option value="bn">বাংলা</option><option value="en">English</option></select></div><div class="status" id="status">Loading latest articles…</div></section>
-<nav id="categories"><button class="active" data-cat="All">All</button><button data-cat="Bangladesh Affairs">Bangladesh Affairs</button><button data-cat="International Affairs">International Affairs</button><button data-cat="Economy">Economy</button><button data-cat="Governance & Constitution">Governance & Constitution</button><button data-cat="Science & Technology">Science & Technology</button><button data-cat="Environment & Climate">Environment & Climate</button><button data-cat="Society">Society</button></nav>
-<section class="section-head"><div><p class="eyebrow">CURATED NEWS FEED</p><h2 id="feedTitle">Latest relevant articles</h2></div><span id="count"></span></section><section id="articles" class="articles"><div class="empty">Fetching articles…</div></section>
-<section class="note"><b>How AI analysis works</b><p>Choose “Analyse with ChatGPT” on an article. The app prepares a BCS-focused prompt and opens ChatGPT. For a reliable analysis, paste the article text there if the headline and feed summary are insufficient.</p></section>
-<footer>Headlines and short feed excerpts are attributed to their publishers. Open the original article to read the full report. Feed availability may vary by publisher.</footer></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c35"><meta name="description" content="BCS-focused newspaper article finder">
+<title>BCS News Finder</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><b>BCS NEWS FINDER</b><small>Seven trusted newspapers · BCS-focused reading</small></div><button id="refresh">↻ Refresh</button></header>
+<main>
+<section class="intro"><p class="eyebrow">YOUR DAILY READING DESK</p><h1>Find the news that matters for BCS.</h1>
+<p>Headlines from your selected newspapers, grouped by exam-relevant subjects.</p>
+<div class="tools"><input id="search" placeholder="Search headlines or keywords…" aria-label="Search headlines"><select id="language" aria-label="Filter language"><option value="all">All languages</option><option value="bn">বাংলা</option><option value="en">English</option></select><select id="source" aria-label="Filter newspaper"><option value="all">All 7 newspapers</option></select></div>
+<div class="status" id="status" aria-live="polite">Loading recent headlines…</div></section>
+<section class="source-panel"><div class="section-head"><div><p class="eyebrow">ONLY YOUR SELECTED SOURCES</p><h2>Newspaper status</h2></div></div><div id="sources" class="sources"></div></section>
+<nav id="categories" aria-label="Article categories"><button class="active" data-cat="All">All articles</button><button data-cat="Bangladesh Affairs">Bangladesh Affairs</button><button data-cat="International Affairs">International Affairs</button><button data-cat="Economy">Economy</button><button data-cat="Governance & Constitution">Governance & Constitution</button><button data-cat="Science & Technology">Science & Technology</button><button data-cat="Environment & Climate">Environment & Climate</button><button data-cat="Society">Society</button></nav>
+<section class="section-head"><div><p class="eyebrow">CURATED NEWS FEED</p><h2 id="feedTitle">Latest relevant articles</h2></div><span id="count"></span></section>
+<section id="articles" class="articles"><div class="empty">Fetching articles…</div></section>
+<section class="note"><b>AI-assisted BCS analysis</b><p>Tap “Analyse with ChatGPT” to prepare a BCS-focused prompt. The app opens ChatGPT; paste the prompt and, when needed, the article text. No paid AI API is embedded.</p></section>
+<footer>Only the seven selected publishers are queried. Headlines and excerpts link to the original publisher or Google News result. Full articles remain on publisher websites.</footer>
+</main><script src="app.js"></script>
+</body></html>

@@ -1,20 +1,32 @@
-# BCS News Finder — Version 2
+# BCS News Finder — Version 3
 
-A simplified, large-font, mobile-friendly BCS news discovery PWA.
+## Selected sources only
+- Prothom Alo — `prothomalo.com` (Bangla)
+- Samakal — `samakal.com` (Bangla)
+- Kaler Kantho — `kalerkantho.com` (Bangla)
+- The Daily Star — `thedailystar.net` (English)
+- Dhaka Tribune — `dhakatribune.com` (English)
+- New Age — `newagebd.net` (English)
+- The Financial Express — `thefinancialexpress.com.bd` (English)
 
-## What it does
-- Fetches Google News RSS search results through rss2json and groups them into BCS-relevant categories.
-- Includes Bangla and English publisher searches for Prothom Alo, Samakal, Jugantor, Kaler Kantho, The Daily Star, Dhaka Tribune, The Business Standard, bdnews24 and BBC Bangla.
-- Filters by category, language and keyword; opens the original publisher article.
-- Creates a BCS-focused analysis prompt and copies it to clipboard, then opens ChatGPT. No paid AI API is embedded.
-- Uses larger typography for phone reading.
+The app queries Google News RSS with a `site:` restriction for each of these domains and displays results only when the item link matches the selected publisher domain. It does not intentionally include other newspapers.
+
+## Features
+- Large typography for mobile reading.
+- Category classification: Bangladesh Affairs, International Affairs, Economy, Governance & Constitution, Science & Technology, Environment & Climate, Society.
+- Filter by language and newspaper; keyword search.
+- Per-newspaper connection status, manual refresh and 30-minute refresh.
+- Save/bookmark articles in this browser.
+- Copy a BCS-focused analysis prompt and open ChatGPT. No paid AI API is included.
 
 ## Important limitations
-- Feed results and availability depend on Google News, publishers, and the third-party rss2json service. Some sources may fail or return fewer items. This is a curated search feed, not a guarantee that every newspaper article is indexed.
-- Headlines/excerpts are displayed with links to original publishers; full article text is not copied into this app. Paste accessible article text into ChatGPT for detailed analysis.
-- ChatGPT analysis is user-initiated. There is no automatic AI summarisation in the background and no API key is required.
-- Because the app is static, it needs an internet connection to fetch headlines. GitHub Pages hosting over HTTPS is recommended. Browser/PWA local storage is not used for article archives in this simple version.
-- rss2json is a third-party service and may impose rate limits or change availability.
+- This is headline discovery, not a guarantee that every article published by each newspaper is indexed.
+- Feed discovery uses Google News RSS through the third-party rss2json conversion service. Either service may rate-limit, change, or become unavailable. A source status of “Unavailable” means the request failed at that check; it does not prove the publisher itself is offline.
+- Category labels are automatic keyword-based estimates. Review the article before relying on the category.
+- Full article text remains on the publisher website. The app links to the original result and does not bypass paywalls or access controls.
+- AI analysis is user-initiated through ChatGPT. The app copies the headline, excerpt, date and link as a prompt; paste the full article text into ChatGPT when available for better analysis.
+- Bookmarks are stored in browser localStorage on this device. Clearing browser data may erase them; they do not sync across devices.
+- Internet connection is required. GitHub Pages over HTTPS is recommended.
 
-## Publish on GitHub Pages
-Upload the files in this folder to the root of your existing repository, replacing the previous version. Commit, then open Settings → Pages and ensure deployment is enabled from `main` / root. Refresh the installed app after deployment.
+## Deploy
+Upload `index.html`, `style.css`, `app.js`, `manifest.webmanifest`, and `README.md` to the root of the existing GitHub repository, replacing the old files. Commit changes and wait for GitHub Pages to deploy. Refresh the app on the phone.
