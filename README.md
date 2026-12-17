@@ -1,43 +1,20 @@
-# BCS Newspaper Intelligence — Prototype 1
+# BCS News Finder — Version 2
 
-A personal, Android-friendly Progressive Web App for converting newspaper reading into structured BCS preparation.
+A simplified, large-font, mobile-friendly BCS news discovery PWA.
 
-## Included
-- Dashboard and daily workflow
-- Article capture with Bangla and English newspaper source list
-- Seven-dimensional article analysis framework
-- 15-theme master knowledge repository
-- Practice question prompt generator
-- Answer-writing self-assessment checklist
-- Revision tracker
-- Browser-local storage
-- PWA manifest and service worker for install/offline app shell
-
-## Run locally
-For basic testing, open `index.html` in a modern browser. PWA installation and offline caching require HTTPS or localhost.
-
-For local server testing:
-```bash
-python -m http.server 8000
-```
-Then visit `http://localhost:8000`.
-
-## Install on Android
-1. Deploy the folder to an HTTPS host (for example, GitHub Pages, Netlify or another static host).
-2. Open the deployed URL in Chrome on Android.
-3. Use Chrome's menu → **Install app** or **Add to Home screen**.
-4. Launch it from the home screen.
+## What it does
+- Fetches Google News RSS search results through rss2json and groups them into BCS-relevant categories.
+- Includes Bangla and English publisher searches for Prothom Alo, Samakal, Jugantor, Kaler Kantho, The Daily Star, Dhaka Tribune, The Business Standard, bdnews24 and BBC Bangla.
+- Filters by category, language and keyword; opens the original publisher article.
+- Creates a BCS-focused analysis prompt and copies it to clipboard, then opens ChatGPT. No paid AI API is embedded.
+- Uses larger typography for phone reading.
 
 ## Important limitations
-- This is a functional front-end prototype, not yet a hosted production service.
-- It does not automatically scrape newspaper websites. Add article URLs and paste text/excerpts manually; respect each publisher's terms and copyright.
-- It does not call an AI model. The question generator and answer rubric are local practice aids, not AI analysis or official marking.
-- Data is stored in this browser's local storage. Clearing browser data can erase it. Export/backup and cloud sync are planned next.
-- For integrated AI analysis, a secure backend and separately billed AI API access would be needed. Never put an API secret in browser JavaScript.
+- Feed results and availability depend on Google News, publishers, and the third-party rss2json service. Some sources may fail or return fewer items. This is a curated search feed, not a guarantee that every newspaper article is indexed.
+- Headlines/excerpts are displayed with links to original publishers; full article text is not copied into this app. Paste accessible article text into ChatGPT for detailed analysis.
+- ChatGPT analysis is user-initiated. There is no automatic AI summarisation in the background and no API key is required.
+- Because the app is static, it needs an internet connection to fetch headlines. GitHub Pages hosting over HTTPS is recommended. Browser/PWA local storage is not used for article archives in this simple version.
+- rss2json is a third-party service and may impose rate limits or change availability.
 
-## Suggested next build
-1. Export/import backup (JSON/CSV)
-2. AI-powered analysis through a secure backend
-3. Reliable news source ingestion via permitted feeds/APIs
-4. Cross-device sync and user authentication
-5. More rigorous answer evaluation with explicit examiner rubric
+## Publish on GitHub Pages
+Upload the files in this folder to the root of your existing repository, replacing the previous version. Commit, then open Settings → Pages and ensure deployment is enabled from `main` / root. Refresh the installed app after deployment.
